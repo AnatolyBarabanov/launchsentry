@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LaunchSentry — MVP Audit &amp; Assurance Center</title>
+<meta name="description" content="An educational tool that helps students audit their Minimum Viable Product in five stages, with a Demo AI Assistant and student-controlled approval.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&display=swap" rel="stylesheet">
+<style>
+/* =========================================================
+   MVP Audit & Assurance Center — styles
+   Palette: white background, navy + light-blue accents.
+   All text/background pairs meet WCAG 2.2 AA contrast.
+   ========================================================= */
+:root{
+  --navy:#0b2a4a; --blue:#1f4e8c; --blue-2:#2a64ad;
+  --light:#e8f1fb; --light-2:#f5f9fd; --border:#cfdcea;
+  --text:#17222d; --muted:#4a5a6a;
+  --ok:#14653a; --ok-bg:#e3f2e9; --ok-border:#9fd0b2;
+  --warn:#874300; --warn-bg:#fff2e0; --warn-border:#f0c48a;
+  --bad:#a1261c; --bad-bg:#fdeceb; --bad-border:#efb3ad;
+  --prog:#1f4e8c; --prog-bg:#e8f1fb;
+  --none:#4a5a6a; --none-bg:#eef1f5;
+  --focus:#0a58ca;
+  --radius:14px; --radius-sm:9px;
+  --shadow:0 1px 2px rgba(11,42,74,.06),0 4px 14px rgba(11,42,74,.06);
+  --font:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --font-head:"Source Serif 4",Georgia,"Times New Roman",serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:#fff;color:var(--text);font-family:var(--font);font-size:1.0625rem;line-height:1.55}
+h1,h2,h3{font-family:var(--font-head);color:var(--navy);line-height:1.25;margin:0 0 .5rem}
+h1{font-size:clamp(1.6rem,3.2vw,2.15rem)}
+h2{font-size:1.3rem}
+h3{font-size:1.1rem}
+p{margin:0 0 .75rem}
+a{color:var(--blue)}
+a:hover{color:var(--navy)}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px;border-radius:4px}
+[tabindex="-1"]:focus{outline:none}
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip-link{position:absolute;left:1rem;top:-3rem;background:var(--navy);color:#fff;padding:.6rem 1rem;border-radius:var(--radius-sm);z-index:100;text-decoration:none;font-weight:600}
+.skip-link:focus{top:1rem}
+
+/* Header */
+.site-header{border-bottom:1px solid var(--border);background:#fff;position:sticky;top:0;z-index:20}
+.header-inner{max-width:1200px;margin:0 auto;padding:.7rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--navy)}
+.brand-mark{width:38px;height:38px;border-radius:10px;background:var(--navy);display:grid;place-items:center;flex:none}
+.brand-name{font-family:var(--font-head);font-weight:700;font-size:1.12rem;line-height:1.1}
+.brand-sub{display:block;font-family:var(--font);font-weight:500;font-size:.8rem;color:var(--muted)}
+.main-nav ul{list-style:none;margin:0;padding:0;display:flex;gap:.25rem;flex-wrap:wrap}
+.main-nav a{display:block;padding:.45rem .8rem;border-radius:999px;text-decoration:none;color:var(--navy);font-weight:600;font-size:.95rem}
+.main-nav a:hover{background:var(--light)}
+.main-nav a[aria-current="page"]{background:var(--navy);color:#fff}
+
+main{max-width:1200px;margin:0 auto;padding:1.75rem 1.25rem 3rem}
+.eyebrow{text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;font-weight:700;color:var(--blue);margin-bottom:.35rem}
+.lead{font-size:1.12rem;color:var(--muted);max-width:62ch}
+
+/* Cards */
+.card{background:#fff;border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem 1.35rem;box-shadow:var(--shadow)}
+.card + .card{margin-top:1rem}
+.grid > .card + .card{margin-top:0}
+.card-tint{background:var(--light-2)}
+.grid{display:grid;gap:1rem}
+.grid-3{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.grid-2{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}
+.label-sm{font-family:var(--font);font-size:.82rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 .2rem}
+.big{font-family:var(--font-head);font-size:1.35rem;color:var(--navy);font-weight:700;margin:0 0 .25rem;word-break:break-word}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.45rem;font:inherit;font-weight:600;font-size:1rem;border-radius:999px;padding:.62rem 1.15rem;border:2px solid var(--navy);background:var(--navy);color:#fff;cursor:pointer;text-decoration:none;line-height:1.2;min-height:44px}
+.btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn-secondary{background:#fff;color:var(--navy)}
+.btn-secondary:hover{background:var(--light);color:var(--navy);border-color:var(--navy)}
+.btn-ghost{background:transparent;border-color:transparent;color:var(--blue);padding-left:.6rem;padding-right:.6rem}
+.btn-ghost:hover{background:var(--light);border-color:transparent;color:var(--navy)}
+.btn-approve{background:var(--ok);border-color:var(--ok)}
+.btn-approve:hover{background:#0f4f2d;border-color:#0f4f2d}
+.btn-warn{background:#fff;color:var(--warn);border-color:var(--warn)}
+.btn-warn:hover{background:var(--warn-bg);color:var(--warn);border-color:var(--warn)}
+.btn-danger{background:#fff;color:var(--bad);border-color:var(--bad)}
+.btn-danger:hover{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+.btn-sm{min-height:36px;padding:.4rem .85rem;font-size:.93rem}
+.btn[aria-disabled="true"]{background:#e6ebf0;border-color:#c5cfd9;color:#4a5a6a;cursor:not-allowed}
+.btn-row{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+
+/* Status badges (icon + text, never colour alone) */
+.badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.86rem;font-weight:700;padding:.22rem .65rem;border-radius:999px;border:1px solid;white-space:nowrap}
+.badge svg{width:14px;height:14px;flex:none}
+.st-approved{color:var(--ok);background:var(--ok-bg);border-color:var(--ok-border)}
+.st-needs{color:var(--warn);background:var(--warn-bg);border-color:var(--warn-border)}
+.st-progress{color:var(--prog);background:var(--prog-bg);border-color:#b7cff0}
+.st-notstarted{color:var(--none);background:var(--none-bg);border-color:#cfd7e0}
+.st-locked{color:#3b4a59;background:#f1f3f6;border-color:#c9d1da}
+
+/* Progress */
+.progress{height:14px;border-radius:999px;background:var(--light);border:1px solid var(--border);overflow:hidden;margin:.5rem 0 .4rem}
+.progress-fill{height:100%;background:linear-gradient(90deg,var(--navy),var(--blue-2));border-radius:999px;transition:width .3s}
+.progress-text{font-weight:600;color:var(--navy);margin:0}
+
+/* Forms */
+.form-grid{display:grid;gap:1.1rem}
+.field label,.field .label{display:block;font-weight:700;color:var(--navy);margin-bottom:.25rem}
+.field .req{color:var(--bad);font-weight:700}
+.hint{font-size:.93rem;color:var(--muted);margin:0 0 .35rem}
+input[type=text],input[type=url],textarea,select{width:100%;font:inherit;color:var(--text);background:#fff;border:1.5px solid #9fb2c6;border-radius:var(--radius-sm);padding:.6rem .75rem}
+textarea{min-height:92px;resize:vertical}
+input:focus-visible,textarea:focus-visible,select:focus-visible{border-color:var(--focus)}
+[aria-invalid="true"]{border-color:var(--bad)!important;background:#fffafa}
+.error-text{color:var(--bad);font-weight:600;font-size:.94rem;margin:.3rem 0 0;display:flex;gap:.35rem}
+.error-summary{border:2px solid var(--bad);background:var(--bad-bg);border-radius:var(--radius-sm);padding:1rem 1.15rem;margin-bottom:1.1rem}
+.error-summary h2{color:var(--bad);font-size:1.1rem}
+.error-summary ul{margin:.25rem 0 0;padding-left:1.2rem}
+.error-summary a{color:var(--bad);font-weight:600}
+.notice{border-left:4px solid var(--blue);background:var(--light-2);padding:.75rem 1rem;border-radius:0 var(--radius-sm) var(--radius-sm) 0;font-size:.97rem}
+.notice-warn{border-left-color:var(--warn);background:var(--warn-bg)}
+.notice-ok{border-left-color:var(--ok);background:var(--ok-bg)}
+.notice-bad{border-left-color:var(--bad);background:var(--bad-bg)}
+.notice p:last-child,.notice ul:last-child{margin-bottom:0}
+
+/* Welcome */
+.welcome{display:grid;gap:1.5rem;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);align-items:start}
+.principles{list-style:none;padding:0;margin:1rem 0 0;display:grid;gap:.6rem}
+.principles li{display:flex;gap:.7rem;align-items:flex-start;background:var(--light-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.65rem .8rem}
+.principles .num{flex:none;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;display:grid;place-items:center;font-size:.9rem}
+
+/* Dashboard stage list */
+.stage-list{list-style:none;padding:0;margin:0;display:grid;gap:.8rem}
+.stage-item{display:grid;grid-template-columns:auto 1fr auto;gap:1rem;align-items:center;border:1px solid var(--border);border-radius:var(--radius);padding:1rem 1.15rem;background:#fff}
+.stage-item.is-current{border:2px solid var(--blue);background:var(--light-2)}
+.stage-num{width:44px;height:44px;border-radius:12px;background:var(--light);color:var(--navy);font-family:var(--font-head);font-weight:700;font-size:1.2rem;display:grid;place-items:center}
+.stage-item h3{margin:0 0 .15rem}
+.stage-meta{display:flex;flex-wrap:wrap;gap:.45rem;align-items:center;margin-top:.35rem;font-size:.93rem;color:var(--muted)}
+.mini-list{margin:.25rem 0 0;padding-left:1.15rem}
+.mini-list li{margin-bottom:.2rem}
+.empty{color:var(--muted);font-style:italic;margin:0}
+
+/* Stepper */
+.stepper{list-style:none;margin:0 0 1.25rem;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:.4rem}
+.stepper a,.stepper span.step{display:flex;flex-direction:column;gap:.15rem;text-decoration:none;padding:.5rem .6rem;border-radius:var(--radius-sm);border:1px solid var(--border);background:#fff;color:var(--navy);font-size:.85rem;height:100%}
+.stepper a:hover{background:var(--light)}
+.stepper .step-n{font-weight:700}
+.stepper .step-s{color:var(--muted);font-size:.8rem;display:flex;align-items:center;gap:.25rem}
+.stepper .step-s svg{width:12px;height:12px}
+.stepper [aria-current="step"]{border:2px solid var(--navy);background:var(--light)}
+.stepper .is-locked{background:#f6f7f9;color:#4a5a6a}
+
+/* Stage layout */
+.stage-layout{display:grid;grid-template-columns:minmax(0,1fr) 370px;gap:1.5rem;align-items:start}
+.stage-head{margin-bottom:1rem}
+.stage-head .goal{color:var(--muted);font-size:1.05rem}
+.status-line{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.q-card{border:1px solid var(--border);border-radius:var(--radius);padding:1.25rem 1.35rem;margin-bottom:1rem;background:#fff;box-shadow:var(--shadow);scroll-margin-top:90px}
+.q-card h2{font-size:1.2rem}
+.q-num{display:block;font-family:var(--font);font-size:.82rem;text-transform:uppercase;letter-spacing:.07em;color:var(--blue);font-weight:700;margin-bottom:.2rem}
+.q-explain{margin-bottom:.5rem}
+.q-example{background:var(--light-2);border:1px dashed #a9c2de;border-radius:var(--radius-sm);padding:.6rem .8rem;font-size:.97rem}
+fieldset{border:0;padding:0;margin:1rem 0 .5rem}
+legend{font-weight:700;color:var(--navy);margin-bottom:.45rem;padding:0}
+.options{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.55rem}
+.option{display:flex;gap:.6rem;align-items:flex-start;border:1.5px solid var(--border);border-radius:var(--radius-sm);padding:.65rem .75rem;cursor:pointer;background:#fff}
+.option:hover{border-color:var(--blue)}
+.option input{margin:.25rem 0 0;width:20px;height:20px;accent-color:var(--navy);flex:none}
+.option strong{display:block;color:var(--navy)}
+.option small{display:block;color:var(--muted);font-size:.88rem;line-height:1.35}
+.option:has(input:checked){border-color:var(--navy);background:var(--light);box-shadow:inset 0 0 0 1px var(--navy)}
+.option:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:2px}
+.issue:empty{display:none}
+.issue{margin:.6rem 0 0}
+.comment-field{margin-top:.9rem}
+.q-foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:.5rem;margin-top:.75rem}
+.save-state{font-size:.88rem;color:var(--muted)}
+.actions-card{border:2px solid var(--navy);border-radius:var(--radius);padding:1.25rem 1.35rem;background:var(--light-2)}
+.review-output:empty{display:none}
+.review-output{margin-bottom:1rem}
+.review-output ul{margin:.35rem 0 .5rem;padding-left:1.2rem}
+.approve-help{font-size:.95rem;color:var(--muted);margin:.6rem 0 0}
+
+/* Assistant */
+.assistant{position:sticky;top:84px;border:1px solid var(--border);border-radius:var(--radius);background:#fff;box-shadow:var(--shadow);display:flex;flex-direction:column;max-height:calc(100vh - 100px);scroll-margin-top:90px}
+.ai-head{padding:1rem 1.1rem .75rem;border-bottom:1px solid var(--border);background:var(--navy);color:#fff;border-radius:var(--radius) var(--radius) 0 0}
+.ai-head h2{color:#fff;font-size:1.15rem;margin:0;display:flex;align-items:center;gap:.5rem}
+.ai-tag{display:inline-block;background:#ffffff;color:var(--navy);font-family:var(--font);font-size:.72rem;font-weight:700;padding:.12rem .5rem;border-radius:999px;letter-spacing:.04em;text-transform:uppercase}
+.ai-disclaimer{font-size:.86rem;color:#e3ecf7;margin:.45rem 0 0;line-height:1.4}
+.ai-topic{padding:.75rem 1.1rem;border-bottom:1px solid var(--border)}
+.ai-topic label{font-weight:700;font-size:.9rem;color:var(--navy);display:block;margin-bottom:.25rem}
+.ai-topic select{font-size:.95rem;padding:.45rem .6rem}
+.ai-back{font-size:.9rem;display:inline-block;margin-top:.4rem}
+.ai-log{padding:1rem 1.1rem;overflow-y:auto;flex:1;min-height:180px;display:flex;flex-direction:column;gap:.7rem;background:var(--light-2)}
+.msg{max-width:94%;border-radius:12px;padding:.6rem .8rem;font-size:.97rem;line-height:1.45}
+.msg p{margin:0 0 .45rem}.msg p:last-child{margin:0}
+.msg ul{margin:.2rem 0 .45rem;padding-left:1.1rem}
+.msg-who{display:block;font-size:.76rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em;margin-bottom:.2rem}
+.msg-ai{background:#fff;border:1px solid var(--border);align-self:flex-start}
+.msg-ai .msg-who{color:var(--blue)}
+.msg-user{background:var(--navy);color:#fff;align-self:flex-end}
+.msg-user .msg-who{color:#cfe0f5}
+.ai-quick{padding:.7rem 1.1rem .2rem;display:flex;flex-wrap:wrap;gap:.4rem;border-top:1px solid var(--border)}
+.chip{font:inherit;font-size:.88rem;font-weight:600;border:1.5px solid var(--blue);color:var(--blue);background:#fff;border-radius:999px;padding:.3rem .7rem;cursor:pointer;min-height:34px}
+.chip:hover{background:var(--light);color:var(--navy)}
+.ai-form{padding:.6rem 1.1rem 1rem}
+.ai-label{display:block;font-weight:700;font-size:.9rem;color:var(--navy);margin-bottom:.25rem}
+.ai-row{display:flex;gap:.5rem}
+.ai-form input{flex:1;padding:.5rem .7rem}
+
+/* Dialog */
+dialog{border:none;border-radius:var(--radius);padding:0;max-width:520px;width:calc(100% - 2rem);box-shadow:0 20px 50px rgba(11,42,74,.3)}
+dialog::backdrop{background:rgba(11,42,74,.45)}
+.dialog-body{padding:1.4rem 1.5rem}
+.dialog-body .btn-row{margin-top:1.1rem;justify-content:flex-end}
+
+/* Report */
+.report-toolbar{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+.result-pill{display:inline-flex;align-items:center;gap:.4rem;font-weight:700;padding:.35rem .9rem;border-radius:999px;border:1.5px solid}
+
+footer.site-footer{border-top:1px solid var(--border);background:var(--light-2)}
+.footer-inner{max-width:1200px;margin:0 auto;padding:1.1rem 1.25rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.5rem;font-size:.92rem;color:var(--muted)}
+.footer-inner strong{color:var(--navy)}
+
+@media (max-width:980px){
+  .stage-layout{grid-template-columns:1fr}
+  .assistant{position:static;max-height:none}
+  .ai-log{max-height:420px}
+  .welcome{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  main{padding:1.25rem 1rem 2.5rem}
+  .options{grid-template-columns:1fr}
+  .stepper{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .stepper .step-t{display:none}
+  .stage-item{grid-template-columns:auto 1fr}
+  .stage-item .stage-action{grid-column:1 / -1}
+  .header-inner{padding:.6rem 1rem}
+  .brand-sub{display:none}
+}
+@media print{
+  .site-header,.site-footer,.no-print,.skip-link{display:none!important}
+  main{padding:0;max-width:none}
+  body{font-size:11pt}
+}
+</style>
+<style id="report-css">
+/* Report styles — shared by the on-screen report, print, and the downloaded file */
+.report{font-family:"Source Sans 3",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#17222d;background:#fff;border:1px solid #cfdcea;border-radius:14px;padding:2rem;line-height:1.5}
+.report h1,.report h2,.report h3{font-family:"Source Serif 4",Georgia,serif;color:#0b2a4a;line-height:1.25}
+.report h1{font-size:1.8rem;margin:0 0 .25rem}
+.report h2{font-size:1.25rem;margin:1.6rem 0 .6rem;padding-bottom:.3rem;border-bottom:2px solid #0b2a4a}
+.report h3{font-size:1.08rem;margin:1.2rem 0 .4rem}
+.report .r-sub{color:#4a5a6a;margin:0 0 1rem}
+.report table{width:100%;border-collapse:collapse;margin:.4rem 0 .8rem;font-size:.95rem}
+.report th,.report td{border:1px solid #cfdcea;padding:.45rem .6rem;text-align:left;vertical-align:top}
+.report th{background:#e8f1fb;color:#0b2a4a}
+.report .kv th{width:30%}
+.report .r-result{border:2px solid;border-radius:12px;padding:.8rem 1rem;margin:1rem 0}
+.report .r-ready{border-color:#14653a;background:#e3f2e9;color:#14653a}
+.report .r-needs{border-color:#874300;background:#fff2e0;color:#874300}
+.report .r-result strong{font-size:1.15rem}
+.report .r-stage{border:1px solid #cfdcea;border-radius:12px;padding:.4rem 1rem .8rem;margin:.9rem 0;page-break-inside:avoid;break-inside:avoid}
+.report .ans-yes{color:#14653a;font-weight:700}
+.report .ans-no{color:#a1261c;font-weight:700}
+.report .ans-ni{color:#874300;font-weight:700}
+.report .ans-none{color:#4a5a6a;font-weight:700}
+.report ul{margin:.2rem 0 .6rem;padding-left:1.2rem}
+.report .r-disclaimer{border-top:2px solid #0b2a4a;margin-top:1.6rem;padding-top:.8rem;font-size:.92rem;color:#334250}
+.report .r-pre{white-space:pre-wrap;word-break:break-word}
+@media print{.report{border:none;padding:0;border-radius:0}.report h2{page-break-after:avoid;break-after:avoid}}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#dashboard" aria-label="LaunchSentry, go to dashboard">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.4 9.3-8 11-4.6-1.7-8-6-8-11V5l8-3z"/><path d="M8.5 12.2l2.4 2.4 4.6-4.8"/></svg>
+      </span>
+      <span class="brand-name">LaunchSentry<span class="brand-sub">MVP Audit &amp; Assurance Center</span></span>
+    </a>
+    <nav class="main-nav" aria-label="Main" id="main-nav"></nav>
+  </div>
+</header>
+
+<main id="main" tabindex="-1"></main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <span><strong>LaunchSentry</strong> · AI Helps. You Check. You Decide. You Approve.</span>
+    <span>Basic educational audit — passing the checklist is not a professional cybersecurity certification. Data is saved only in this browser.</span>
+  </div>
+</footer>
+
+<div id="announcer" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>
+
+<dialog id="confirm-dialog" aria-labelledby="dlg-title" aria-describedby="dlg-text">
+  <div class="dialog-body">
+    <h2 id="dlg-title"></h2>
+    <p id="dlg-text"></p>
+    <div class="btn-row">
+      <button type="button" class="btn btn-secondary" id="dlg-cancel">Cancel</button>
+      <button type="button" class="btn" id="dlg-ok">Confirm</button>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function () {
+'use strict';
+
+/* =====================================================================
+   AUDIT CONFIGURATION — EDIT HERE TO CUSTOMIZE
+   ---------------------------------------------------------------------
+   Each stage has: id, title, goal, and exactly the questions you want.
+   Each question has:
+     text        – the audit question
+     explanation – short explanation shown under the question
+     example     – a practical example
+     tryThis     – a hands-on check the Demo AI suggests
+     why         – why the question matters
+     evidence    – what to check and record as evidence
+     problems    – list of common problems
+     fix         – suggested improvement
+     issue       – message shown when the answer is "No" or "Needs Improvement"
+   To replace the professor's questions with your own (for example,
+   inspired by ISO 25010, OWASP ASVS, or NIST SSDF), edit the text below.
+   If you change the number of stages or questions, saved answers are
+   automatically re-aligned the next time the page loads.
+   ===================================================================== */
+const AUDIT_CONFIG = {
+  stages: [
+    {
+      id: 'requirements',
+      title: 'Requirements',
+      goal: 'Verify that the MVP solves a clearly defined problem.',
+      questions: [
+        {
+          text: 'Is the problem clearly defined?',
+          explanation: 'A clear problem statement names who has the problem, what the problem is, and why it matters.',
+          example: 'Clear: "Commuter students waste 20 minutes finding an open study room." Unclear: "An app to help students."',
+          tryThis: 'Read your problem statement to a classmate. Can they repeat it back in one sentence?',
+          why: 'If the problem is vague, you cannot tell whether your MVP actually solves it.',
+          evidence: 'Quote your one-sentence problem statement and say where it is written (README, proposal, or slide).',
+          problems: ['The problem is too broad, like "helps everyone."', 'It describes a feature instead of a problem.', 'The target user is not named.'],
+          fix: 'Rewrite it as: "[User] struggles with [problem] because [reason]." Put it at the top of your README.',
+          issue: 'The problem definition needs improvement. Rewrite your problem statement so it names the user, the problem, and why it matters.'
+        },
+        {
+          text: 'Are the main features of the MVP identified?',
+          explanation: 'You should have a short list of the core features your MVP must have — not every idea, just the essentials.',
+          example: 'A study-room finder MVP: 1) see room availability, 2) reserve a room, 3) cancel a reservation.',
+          tryThis: 'Write down your 3 to 5 main features. Does each one connect to the problem?',
+          why: 'A clear feature list keeps the MVP small and tells testers exactly what to check.',
+          evidence: 'List your main features and say where they are documented.',
+          problems: ['The feature list is missing or only "in your head."', 'Too many "nice to have" features.', 'Some features do not connect to the problem.'],
+          fix: 'Make a numbered list of 3–5 core features. Move extra ideas to a "Future Work" list.',
+          issue: 'Main features need improvement. Write a short, numbered list of core features that connect to the problem.'
+        },
+        {
+          text: "Does the MVP address the intended users' needs?",
+          explanation: 'Your MVP should be built for a specific group of users and help them with a real need.',
+          example: 'You asked three commuter students to try the room finder, and two said it saved them time.',
+          tryThis: 'Ask one or two people from your target group to try the MVP. Did it help them do what they needed?',
+          why: 'An MVP can work perfectly and still fail if it does not help real users.',
+          evidence: 'Note who tried it (no personal details needed), what they tried, and what they said.',
+          problems: ['No real users have seen the MVP.', 'Users are confused about what it is for.', 'It solves a different problem than the one users have.'],
+          fix: 'Run a quick 5-minute test with 2–3 target users. Write down their feedback and change one thing based on it.',
+          issue: "Meeting users' needs needs improvement. Get quick feedback from a few target users and adjust your MVP before approving."
+        }
+      ]
+    },
+    {
+      id: 'design',
+      title: 'Software Design',
+      goal: 'Verify that the software has a clear structure.',
+      questions: [
+        {
+          text: 'Is the software structure or design explained?',
+          explanation: 'Someone new should understand how your software is organized — for example, front end, back end, and database.',
+          example: 'A simple diagram: Browser (React) → API (Flask) → Database (SQLite), with one sentence about each part.',
+          tryThis: "Can you draw your app's structure in under two minutes using boxes and arrows?",
+          why: 'A clear design makes it easier to fix bugs, add features, and explain your work.',
+          evidence: 'Link or describe your diagram or design section (README, docs folder, or slide).',
+          problems: ['No diagram or description exists.', 'The description does not match the actual code.', 'Too much detail, so it is hard to follow.'],
+          fix: 'Add a simple boxes-and-arrows diagram and a short "How It Works" section to your README.',
+          issue: 'The software design explanation needs improvement. Add a simple diagram and a short description of how the parts connect.'
+        },
+        {
+          text: 'Are the main components or modules identified?',
+          explanation: 'Components are the main building blocks of your code, like the login page, the data service, or the database layer.',
+          example: 'Folders: /components (UI parts), /services (API calls), /models (data). Each one has a clear job.',
+          tryThis: 'Open your project folder. Can you name what each main folder or file is responsible for?',
+          why: 'Knowing your components helps you find problems quickly and divide work in a team.',
+          evidence: 'List your main components or folders and the job of each one.',
+          problems: ['All code is in one very large file.', 'Folder or file names do not explain their purpose.', 'Two parts do the same job.'],
+          fix: 'List each main component with a one-line description. If one file does everything, split it into smaller parts.',
+          issue: 'Component identification needs improvement. List your main components and what each one does.'
+        },
+        {
+          text: 'Is the user interface easy to understand and navigate?',
+          explanation: 'Users should find the main features without help, using clear labels and simple navigation.',
+          example: 'A new user finds "Reserve a Room" from the home page in one click, without asking for directions.',
+          tryThis: 'Give your MVP to someone new and ask them to complete one main task. Watch quietly. Where do they get stuck?',
+          why: 'If users cannot find a feature, it is as if the feature does not exist.',
+          evidence: 'Describe the task you tested, who tried it, and where they got stuck (if anywhere).',
+          problems: ['Buttons or links have unclear labels.', 'Important features are hidden.', 'The layout breaks on a phone.', 'Inputs have no labels or keyboard focus is invisible.'],
+          fix: 'Rename unclear buttons, put the main action on the home page, and test the layout on a phone and with a keyboard.',
+          issue: 'The user interface needs improvement. Run a short usability test and fix the places where users get stuck.'
+        }
+      ]
+    },
+    {
+      id: 'development',
+      title: 'Development & Cybersecurity',
+      goal: 'Verify that the MVP works and follows basic security practices.',
+      questions: [
+        {
+          text: 'Does the main functionality work correctly?',
+          explanation: 'The core features you listed in Stage 1 should work from start to finish without errors.',
+          example: 'You can create an account, reserve a room, and see the reservation in your list — with no crash.',
+          tryThis: 'Go through each main feature from start to finish. Does every step work? Also check the browser console for errors.',
+          why: 'If the main features do not work, the MVP cannot prove its idea.',
+          evidence: 'List each main feature and whether it worked when you tried it (date and browser or device).',
+          problems: ['A feature crashes or freezes.', 'Data is not saved correctly.', 'Errors appear in the browser console or server log.'],
+          fix: 'Fix the most important broken feature first. Re-test the full flow after each fix.',
+          issue: "Main functionality needs improvement. Fix the features that don't work and test the full flow again."
+        },
+        {
+          text: 'Are user inputs validated to prevent common errors?',
+          explanation: 'Input validation checks what users type before your app uses it — for example, required fields, email format, or number ranges.',
+          example: 'Submitting an empty sign-up form shows "Email is required." instead of saving a blank account.',
+          tryThis: 'Try submitting an empty form. Then try wrong values, like letters in a number field. Does your app show a clear error message?',
+          why: 'Validation prevents crashes and bad data, and it blocks some common attacks such as injection.',
+          evidence: 'Write which forms you tested, which invalid values you tried, and which error messages appeared.',
+          problems: ['Empty forms are accepted.', 'Wrong formats (email, dates, numbers) are accepted.', 'Validation happens only in the browser, not on the server.'],
+          fix: 'Add input validation to prevent empty or incorrect values (required fields, formats, ranges). If you have a server, validate there too. Test your application with valid and invalid inputs.',
+          issue: 'Input validation needs improvement. Review your code and test invalid inputs before approving this stage.'
+        },
+        {
+          text: 'Are passwords, API keys, and sensitive information protected, if applicable?',
+          explanation: 'Secrets must never be visible in your code, your GitHub repository, or the browser. Passwords should be hashed, not stored as plain text.',
+          example: 'API keys live in a .env file that is listed in .gitignore, and passwords are hashed with bcrypt.',
+          tryThis: 'Search your repository for words like "key", "secret", and "password". Is any real secret visible? Is .env listed in .gitignore? If your MVP has no secrets or logins, write "Not applicable" and explain why.',
+          why: 'Leaked keys can be found and misused within minutes of being pushed to a public repository.',
+          evidence: 'Describe where secrets are kept and how passwords are stored. Never paste a real key or password here.',
+          problems: ['An API key is hard-coded in the source code.', 'The .env file was committed to GitHub.', 'Passwords are stored as plain text.', 'Secrets are sent to the browser.'],
+          fix: 'Move secrets to environment variables, add .env to .gitignore, replace (rotate) any key that was exposed, and hash passwords.',
+          issue: 'Protection of sensitive information needs improvement. Remove exposed secrets, rotate leaked keys, and store passwords securely before approving.'
+        }
+      ]
+    },
+    {
+      id: 'testing',
+      title: 'Testing',
+      goal: 'Verify that the software has been tested.',
+      questions: [
+        {
+          text: 'Have the main features been tested?',
+          explanation: 'Testing means checking each main feature on purpose, with planned steps — by hand or with automated tests.',
+          example: 'A test checklist row: "Reserve a room → expect a confirmation message → Passed on Nov 10."',
+          tryThis: 'Do you have a written list of tests with expected results? Has each main feature been checked at least once?',
+          why: 'Planned testing finds problems before your users or your professor do.',
+          evidence: 'Link or describe your test checklist or test files, and how many tests passed.',
+          problems: ['There is no written test plan.', 'Only the "happy path" was tested.', 'Tests exist but were never run.'],
+          fix: 'Create a simple test table: feature, steps, expected result, actual result, pass/fail. Then run it.',
+          issue: 'Feature testing needs improvement. Write a simple test checklist for each main feature and run it.'
+        },
+        {
+          text: 'Have errors or bugs been identified and corrected?',
+          explanation: 'When you find bugs, you should record them, fix them, and check that each fix works.',
+          example: 'Bug log: "#3 — Reservation shows the wrong time. Fixed Nov 12. Re-tested: passed."',
+          tryThis: 'Look at your bug list or GitHub Issues. Are the bugs you found fixed and re-tested?',
+          why: 'Tracking bugs shows your MVP is improving and stops old problems from coming back.',
+          evidence: 'Describe your bug list (for example, GitHub Issues) and how many bugs were fixed and re-tested.',
+          problems: ['Bugs are not written down.', 'Bugs were fixed but not re-tested.', 'Known serious bugs are still open.'],
+          fix: 'Keep a bug list (GitHub Issues works well). Fix serious bugs first and re-test each fix.',
+          issue: 'Bug tracking needs improvement. Record known bugs, fix the serious ones, and re-test each fix.'
+        },
+        {
+          text: 'Does the MVP handle incorrect user inputs appropriately?',
+          explanation: 'When users make mistakes, the app should show a helpful message and keep working — not crash or show technical errors.',
+          example: 'Entering "abc" as a room number shows "Please enter a number from 1 to 50." and the app keeps running.',
+          tryThis: 'Test edge cases: empty fields, very long text, special characters like < > \' ", and negative numbers. Does the app stay stable?',
+          why: 'Real users make mistakes. Good error handling keeps them from getting stuck or losing data.',
+          evidence: 'List the incorrect inputs you tested and what the app did each time.',
+          problems: ['The app crashes or shows a blank page.', 'Technical error messages or stack traces appear.', 'Error messages do not explain how to fix the input.'],
+          fix: 'Add error handling around user input, show friendly messages that explain how to fix the input, and re-test.',
+          issue: 'Error handling needs improvement. Test incorrect inputs and make sure the app shows clear messages instead of crashing.'
+        }
+      ]
+    },
+    {
+      id: 'deployment',
+      title: 'Deployment & Documentation',
+      goal: 'Verify that the MVP can be demonstrated and maintained.',
+      questions: [
+        {
+          text: 'Can the MVP be launched or demonstrated successfully?',
+          explanation: 'You should be able to start and show your MVP reliably — from a live link or by running it locally.',
+          example: "The MVP is deployed on GitHub Pages, and a 3-minute demo of the main features works on a classmate's laptop.",
+          tryThis: 'Practice your demo from a fresh start (a new browser or another computer). Does it launch without special fixes?',
+          why: 'If the MVP only works on your machine, others cannot use or evaluate it.',
+          evidence: 'Give the demo link or launch method and when you last ran a full demo.',
+          problems: ['It only runs on your own computer.', 'Setup needs steps that are not written down.', 'The live link is broken.'],
+          fix: 'Deploy to a free host or write exact setup steps. Then do a full practice demo on another device.',
+          issue: 'Launch and demo readiness needs improvement. Make sure the MVP starts reliably and practice a full demo.'
+        },
+        {
+          text: 'Are basic instructions available for using the MVP?',
+          explanation: 'A README or user guide should explain how to install, run, and use the main features.',
+          example: 'README sections: About, How to Run, How to Use, Technologies, Known Limitations.',
+          tryThis: 'Ask a classmate to set up and use your MVP using only your README. Could they do it without asking you?',
+          why: 'Instructions let others use, test, and maintain your work — including you, months from now.',
+          evidence: 'Say where your instructions are and which sections they include.',
+          problems: ['There is no README, or only the default template.', 'Setup steps are missing or out of date.', 'Nothing explains how to use the features.'],
+          fix: 'Write a README with About, How to Run, How to Use, and Technologies. Test it with a classmate.',
+          issue: 'Instructions need improvement. Write or update your README so a new user can run and use the MVP.'
+        },
+        {
+          text: 'Are known limitations or remaining problems documented?',
+          explanation: 'Every MVP has limits. Being honest about what does not work yet is part of professional software work.',
+          example: '"Known limitations: no password reset yet; tested only in Chrome; data resets when the server restarts."',
+          tryThis: "Write down three things your MVP can't do yet or doesn't do well. Are they in your README?",
+          why: 'Documenting limitations sets clear expectations and gives you a plan for the next version.',
+          evidence: 'Say where limitations are documented and list one or two of them.',
+          problems: ['Limitations are not mentioned anywhere.', 'Known bugs are hidden.', 'There is no plan for future improvements.'],
+          fix: 'Add a "Known Limitations" section and a short "Future Work" list to your README.',
+          issue: 'Documentation of limitations needs improvement. Add a Known Limitations section to your README.'
+        }
+      ]
+    }
+  ]
+};
+
+const ANSWER_OPTIONS = [
+  { value: 'yes', label: 'Yes', desc: 'The requirement is satisfied.' },
+  { value: 'no', label: 'No', desc: 'The requirement is not satisfied.' },
+  { value: 'ni', label: 'Needs Improvement', desc: 'The requirement is partially satisfied.' }
+];
+const ANSWER_LABEL = { yes: 'Yes', no: 'No', ni: 'Needs Improvement' };
+
+const STATUS = {
+  notstarted: { label: 'Not Started', cls: 'st-notstarted', icon: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/></svg>' },
+  progress:   { label: 'In Progress', cls: 'st-progress',   icon: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg>' },
+  needs:      { label: 'Needs Improvement', cls: 'st-needs', icon: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 1.5l7 12.5H1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 6v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="8" cy="12" r="1" fill="currentColor"/></svg>' },
+  approved:   { label: 'Approved', cls: 'st-approved', icon: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><circle cx="8" cy="8" r="7" fill="currentColor"/><path d="M4.8 8.3l2.2 2.2 4.2-4.5" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' },
+  locked:     { label: 'Locked', cls: 'st-locked', icon: '<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><rect x="3" y="7" width="10" height="7.5" rx="1.5" fill="currentColor"/><path d="M5.2 7V5a2.8 2.8 0 0 1 5.6 0v2" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>' }
+};
+
+const DISCLAIMER = 'This report represents an educational, student-conducted MVP audit. It does not certify compliance with ISO, NIST, OWASP, or any other professional standard.';
+const STORAGE_KEY = 'mvpAuditCenter.v1';
+const SECRET_PATTERN = /(sk-[A-Za-z0-9_\-]{10,}|AKIA[0-9A-Z]{12,}|ghp_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_\-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY|\b(api[_\- ]?key|secret|token|password|passwd|pwd)\s*[:=]\s*\S{4,})/i;
+const N = AUDIT_CONFIG.stages.length;
+
+/* =====================================================================
+   STATE & STORAGE  (only non-sensitive audit data is stored)
+   ===================================================================== */
+let storageOK = true;
+let storageWarned = false;
+
+function blankStage(s) {
+  return { answers: s.questions.map(() => null), comments: s.questions.map(() => ''), approved: false, approvedAt: null, stopped: false };
+}
+function defaultState() {
+  return { version: 1, registration: null, startedAt: null, stages: AUDIT_CONFIG.stages.map(blankStage), reportGeneratedAt: null };
+}
+function normalize(raw) {
+  const st = defaultState();
+  if (!raw || typeof raw !== 'object') return st;
+  if (raw.registration && typeof raw.registration === 'object') st.registration = raw.registration;
+  st.startedAt = raw.startedAt || null;
+  st.reportGeneratedAt = raw.reportGeneratedAt || null;
+  AUDIT_CONFIG.stages.forEach((cfg, i) => {
+    const old = Array.isArray(raw.stages) ? raw.stages[i] : null;
+    if (!old) return;
+    const s = st.stages[i];
+    cfg.questions.forEach((_, q) => {
+      const a = old.answers && old.answers[q];
+      s.answers[q] = (a === 'yes' || a === 'no' || a === 'ni') ? a : null;
+      s.comments[q] = (old.comments && typeof old.comments[q] === 'string') ? old.comments[q] : '';
+    });
+    s.approved = !!old.approved && s.answers.every(a => a === 'yes');
+    s.approvedAt = s.approved ? (old.approvedAt || null) : null;
+    s.stopped = !!old.stopped;
+  });
+  return st;
+}
+function load() {
+  try {
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    return raw ? normalize(JSON.parse(raw)) : defaultState();
+  } catch (e) { storageOK = false; return defaultState(); }
+}
+function save() {
+  try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); storageOK = true; }
+  catch (e) {
+    storageOK = false;
+    if (!storageWarned) { storageWarned = true; announce('Warning: this browser is not allowing the audit to be saved. Your work will be lost if you close the page.'); }
+  }
+}
+let state = load();
+
+/* =====================================================================
+   HELPERS
+   ===================================================================== */
+const $ = (sel, root) => (root || document).querySelector(sel);
+const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+function esc(s) {
+  return String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+function announce(msg) {
+  const a = $('#announcer');
+  a.textContent = '';
+  window.setTimeout(() => { a.textContent = msg; }, 60);
+}
+function fmtDate(iso, withTime) {
+  if (!iso) return '—';
+  const d = new Date(iso);
+  if (isNaN(d)) return '—';
+  const opts = withTime ? { year: 'numeric', month: 'long', day: 'numeric', hour: 'numeric', minute: '2-digit' } : { year: 'numeric', month: 'long', day: 'numeric' };
+  return d.toLocaleString(undefined, opts);
+}
+function firstName() {
+  const n = (state.registration && state.registration.studentName || '').trim();
+  return n ? n.split(/\s+/)[0] : 'there';
+}
+function qLabel(i, q) { return (i + 1) + '.' + (q + 1); }
+
+function isUnlocked(i) { for (let j = 0; j < i; j++) if (!state.stages[j].approved) return false; return true; }
+function effectivelyApproved(i) { return state.stages[i].approved && isUnlocked(i); }
+function blockingStage(i) { for (let j = 0; j < i; j++) if (!state.stages[j].approved) return j; return -1; }
+function stageStatus(i) {
+  const s = state.stages[i];
+  if (s.approved) return 'approved';
+  if (s.stopped || s.answers.some(a => a === 'no' || a === 'ni')) return 'needs';
+  if (s.answers.some(a => a) || s.comments.some(c => c.trim())) return 'progress';
+  return 'notstarted';
+}
+function approvedCount() { let c = 0; for (let i = 0; i < N; i++) if (effectivelyApproved(i)) c++; return c; }
+function currentStageIndex() { for (let i = 0; i < N; i++) if (!state.stages[i].approved) return i; return -1; }
+function answeredCount(i) { return state.stages[i].answers.filter(Boolean).length; }
+function overallReady() { return approvedCount() === N; }
+
+function badge(status, extraText) {
+  const s = STATUS[status];
+  return '<span class="badge ' + s.cls + '">' + s.icon + '<span>' + esc(extraText || s.label) + '</span></span>';
+}
+function stageBadges(i) {
+  let html = badge(stageStatus(i));
+  if (!isUnlocked(i)) html += ' ' + badge('locked');
+  return html;
+}
+
+/* =====================================================================
+   ROUTER (hash based: #register, #dashboard, #stage-1..5, #report)
+   ===================================================================== */
+let firstRender = true;
+let pendingGenerate = false;
+function go(hash) { if (location.hash === '#' + hash) route(); else location.hash = hash; }
+function route() {
+  const h = location.hash.replace(/^#/, '');
+  let view = 'dashboard', idx = null;
+  if (!state.registration || h === 'register') view = 'register';
+  else if (h === 'report') view = 'report';
+  else {
+    const m = h.match(/^stage-(\d+)$/);
+    if (m && +m[1] >= 1 && +m[1] <= N) { view = 'stage'; idx = +m[1] - 1; }
+  }
+  renderNav(view, idx);
+  const main = $('#main');
+  if (view === 'register') main.innerHTML = renderRegister();
+  else if (view === 'dashboard') main.innerHTML = renderDashboard();
+  else if (view === 'stage') { main.innerHTML = renderStage(idx); afterStageRender(idx); }
+  else if (view === 'report') { main.innerHTML = renderReportView(); if (pendingGenerate) { pendingGenerate = false; generateReport(); } }
+  document.title = ({ register: 'MVP Registration', dashboard: 'Audit Dashboard', stage: 'Stage ' + (idx + 1) + ': ' + (idx != null ? AUDIT_CONFIG.stages[idx].title : ''), report: 'Final Audit Report' }[view]) + ' — LaunchSentry';
+  if (!firstRender) {
+    window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+    const h1 = $('#main h1');
+    if (h1) h1.focus();
+  }
+  firstRender = false;
+}
+
+function renderNav(view, idx) {
+  const nav = $('#main-nav');
+  if (!state.registration) { nav.innerHTML = ''; return; }
+  const cur = currentStageIndex();
+  const stageTarget = cur === -1 ? N - 1 : cur;
+  const items = [
+    ['dashboard', 'Dashboard', view === 'dashboard'],
+    ['stage-' + (stageTarget + 1), 'Audit Stages', view === 'stage'],
+    ['report', 'Final Report', view === 'report'],
+    ['register', 'MVP Details', view === 'register']
+  ];
+  nav.innerHTML = '<ul>' + items.map(([h, t, on]) => '<li><a href="#' + h + '"' + (on ? ' aria-current="page"' : '') + '>' + t + '</a></li>').join('') + '</ul>';
+}
+
+/* =====================================================================
+   VIEW: REGISTRATION
+   ===================================================================== */
+const REG_FIELDS = [
+  { id: 'studentName', label: 'Student Name', type: 'text', required: true, max: 100, auto: 'name', hint: 'Your first and last name.' },
+  { id: 'mvpName', label: 'MVP Name', type: 'text', required: true, max: 100, hint: 'For example: "RoomFinder".' },
+  { id: 'problem', label: 'Description of the Problem It Solves', type: 'textarea', required: true, max: 1000, hint: 'One or two sentences: who has the problem and what it is.' },
+  { id: 'features', label: 'Main Features', type: 'textarea', required: true, max: 1000, hint: 'List the core features, one per line.' },
+  { id: 'tech', label: 'Programming Language or Technology Used', type: 'text', required: true, max: 300, hint: 'For example: HTML, CSS, JavaScript, React, Firebase.' },
+  { id: 'link', label: 'MVP Website or Repository Link', type: 'url', required: false, max: 300, hint: 'Optional. Must start with http:// or https://.' }
+];
+function renderRegister(errors) {
+  const r = state.registration || {};
+  const editing = !!state.registration;
+  errors = errors || {};
+  const errKeys = Object.keys(errors).filter(k => k.indexOf('__') !== 0);
+  const summary = errKeys.length ? '<div class="error-summary" role="alert" tabindex="-1" id="error-summary"><h2>Please fix ' + errKeys.length + (errKeys.length === 1 ? ' problem' : ' problems') + '</h2><ul>' +
+    errKeys.map(k => '<li><a href="#reg-' + k + '" data-action="focus-field" data-target="reg-' + k + '">' + esc(errors[k]) + '</a></li>').join('') + '</ul></div>' : '';
+  const fields = REG_FIELDS.map(f => {
+    const val = (errors.__values ? errors.__values[f.id] : r[f.id]) || '';
+    const err = errors[f.id];
+    const describedBy = 'hint-' + f.id + (err ? ' err-' + f.id : '');
+    const common = 'id="reg-' + f.id + '" name="' + f.id + '" maxlength="' + f.max + '" aria-describedby="' + describedBy + '"' + (f.required ? ' required aria-required="true"' : '') + (err ? ' aria-invalid="true"' : '') + (f.auto ? ' autocomplete="' + f.auto + '"' : ' autocomplete="off"');
+    const input = f.type === 'textarea' ? '<textarea ' + common + ' rows="3">' + esc(val) + '</textarea>' : '<input type="' + f.type + '" ' + common + ' value="' + esc(val) + '"' + (f.type === 'url' ? ' inputmode="url" placeholder="https://"' : '') + '>';
+    return '<div class="field"><label for="reg-' + f.id + '">' + esc(f.label) + (f.required ? ' <span class="req" aria-hidden="true">*</span><span class="sr-only"> (required)</span>' : ' <span class="hint" style="display:inline;font-weight:400">(optional)</span>') + '</label>' +
+      '<p class="hint" id="hint-' + f.id + '">' + esc(f.hint) + '</p>' + input +
+      (err ? '<p class="error-text" id="err-' + f.id + '"><span aria-hidden="true">⚠</span> ' + esc(err) + '</p>' : '') + '</div>';
+  }).join('');
+  return '' +
+  '<div class="welcome">' +
+    '<section aria-labelledby="welcome-title">' +
+      '<p class="eyebrow">Welcome to LaunchSentry</p>' +
+      '<h1 id="welcome-title" tabindex="-1">' + (editing ? 'Edit your MVP details' : 'Is your MVP ready for release?') + '</h1>' +
+      '<p class="lead">LaunchSentry guides you through five essential software audit stages: requirements, design, development and cybersecurity, testing, and deployment. You answer 15 questions and get a clear result: <strong>Ready for Release</strong> or <strong>Needs Improvement</strong>.</p>' +
+      '<ul class="principles" aria-label="How this audit works">' +
+        '<li><span class="num" aria-hidden="true">1</span><span><strong>AI helps.</strong> The Demo AI Assistant explains each question and suggests what to check.</span></li>' +
+        '<li><span class="num" aria-hidden="true">2</span><span><strong>You check.</strong> You test your own MVP and record evidence.</span></li>' +
+        '<li><span class="num" aria-hidden="true">3</span><span><strong>You decide.</strong> Answer Yes, No, or Needs Improvement for 15 questions.</span></li>' +
+        '<li><span class="num" aria-hidden="true">4</span><span><strong>You approve.</strong> Only you can approve a stage and unlock the next one.</span></li>' +
+      '</ul>' +
+      '<div class="notice" style="margin-top:1rem"><p><strong>The essential question:</strong> Has this MVP completed the basic software development checks, or does it still need improvement before release?</p><p>This is a basic <strong>educational</strong> audit, not a professional cybersecurity certification.</p></div>' +
+    '</section>' +
+    '<section class="card" aria-labelledby="reg-title">' +
+      '<h2 id="reg-title">MVP Registration</h2>' +
+      '<p class="hint">Fields marked with <span class="req" aria-hidden="true">*</span><span class="sr-only">an asterisk</span> are required. Your details are saved only in this browser.</p>' +
+      summary +
+      '<form id="reg-form" class="form-grid" novalidate>' + fields +
+        '<p class="notice notice-warn"><strong>Privacy:</strong> Do not enter passwords, API keys, or other sensitive information. Nothing here is sent to a server.</p>' +
+        '<div class="btn-row"><button type="submit" class="btn">' + (editing ? 'Save Changes' : 'Start Audit') + '</button>' +
+        (editing ? '<a class="btn btn-secondary" href="#dashboard">Cancel</a>' : '') + '</div>' +
+      '</form>' +
+    '</section>' +
+  '</div>';
+}
+function submitRegistration(form) {
+  const values = {}, errors = {};
+  REG_FIELDS.forEach(f => {
+    const v = (form.elements[f.id].value || '').trim();
+    values[f.id] = v;
+    if (f.required && !v) errors[f.id] = f.label + ' is required.';
+    else if (v.length > f.max) errors[f.id] = f.label + ' must be ' + f.max + ' characters or fewer.';
+    else if (f.id === 'link' && v) {
+      let ok = false;
+      try { const u = new URL(v); ok = u.protocol === 'http:' || u.protocol === 'https:'; } catch (e) { ok = false; }
+      if (!ok) errors[f.id] = 'Enter a full link that starts with http:// or https://, or leave it empty.';
+    }
+    if (!errors[f.id] && v && SECRET_PATTERN.test(v)) errors[f.id] = f.label + ' looks like it contains a password or key. Please remove it.';
+  });
+  if (Object.keys(errors).length) {
+    errors.__values = values;
+    const errCopy = Object.assign({}, errors);
+    $('#main').innerHTML = renderRegister(errCopy);
+    delete errCopy.__values;
+    const s = $('#error-summary'); if (s) s.focus();
+    return;
+  }
+  const isNew = !state.registration;
+  state.registration = values;
+  if (!state.startedAt) state.startedAt = new Date().toISOString();
+  save();
+  announce(isNew ? 'MVP registered. Your audit has started.' : 'MVP details saved.');
+  go('dashboard');
+}
+
+/* =====================================================================
+   VIEW: DASHBOARD
+   ===================================================================== */
+function renderDashboard() {
+  const r = state.registration;
+  const done = approvedCount();
+  const pct = Math.round(done / N * 100);
+  const cur = currentStageIndex();
+  const approvedList = [], needsList = [];
+  for (let i = 0; i < N; i++) {
+    const t = 'Stage ' + (i + 1) + ': ' + AUDIT_CONFIG.stages[i].title;
+    if (effectivelyApproved(i)) approvedList.push('<li><a href="#stage-' + (i + 1) + '">' + esc(t) + '</a>' + (state.stages[i].approvedAt ? ' <span class="hint" style="display:inline">— ' + esc(fmtDate(state.stages[i].approvedAt)) + '</span>' : '') + '</li>');
+    if (stageStatus(i) === 'needs') needsList.push('<li><a href="#stage-' + (i + 1) + '">' + esc(t) + '</a></li>');
+  }
+  const stagesHtml = AUDIT_CONFIG.stages.map((s, i) => {
+    const unlocked = isUnlocked(i);
+    const isCur = i === cur;
+    const action = unlocked
+      ? '<a class="btn ' + (isCur ? '' : 'btn-secondary ') + 'btn-sm" href="#stage-' + (i + 1) + '" aria-label="' + (isCur ? 'Continue' : 'Open') + ' Stage ' + (i + 1) + ': ' + esc(s.title) + '">' + (isCur ? (answeredCount(i) ? 'Continue' : 'Start') : 'Open') + '</a>'
+      : '<span class="hint" style="margin:0">Approve Stage ' + (blockingStage(i) + 1) + ' to unlock</span>';
+    return '<li class="stage-item' + (isCur ? ' is-current' : '') + '">' +
+      '<span class="stage-num" aria-hidden="true">' + (i + 1) + '</span>' +
+      '<div><h3>Stage ' + (i + 1) + ': ' + esc(s.title) + (isCur ? ' <span class="sr-only">(current stage)</span>' : '') + '</h3>' +
+      '<p class="hint" style="margin:0">' + esc(s.goal) + '</p>' +
+      '<div class="stage-meta">' + stageBadges(i) + '<span>' + answeredCount(i) + ' of ' + s.questions.length + ' answered</span></div></div>' +
+      '<div class="stage-action">' + action + '</div></li>';
+  }).join('');
+  return '' +
+  '<p class="eyebrow">Audit Dashboard</p>' +
+  '<h1 tabindex="-1">' + esc(r.mvpName) + '</h1>' +
+  '<p class="lead">Audited by ' + esc(r.studentName) + '. Started ' + esc(fmtDate(state.startedAt)) + '.</p>' +
+  (storageOK ? '' : '<p class="notice notice-bad" role="alert"><strong>Saving is blocked in this browser.</strong> Your answers will be lost when you close the page. Try opening this app in a normal browser window.</p>') +
+  '<div class="grid grid-3" style="margin-top:1.25rem">' +
+    '<section class="card" aria-labelledby="d-mvp"><h2 id="d-mvp" class="label-sm">MVP</h2><p class="big">' + esc(r.mvpName) + '</p><p class="label-sm" style="margin-top:.6rem">Student</p><p style="margin:0 0 .6rem;font-weight:600">' + esc(r.studentName) + '</p><a href="#register">Edit MVP details</a></section>' +
+    '<section class="card" aria-labelledby="d-prog"><h2 id="d-prog" class="label-sm">Overall audit progress</h2>' +
+      '<p class="big">' + pct + '%</p>' +
+      '<div class="progress" role="progressbar" aria-labelledby="d-prog" aria-valuemin="0" aria-valuemax="' + N + '" aria-valuenow="' + done + '" aria-valuetext="' + done + ' of ' + N + ' stages approved"><div class="progress-fill" style="width:' + pct + '%"></div></div>' +
+      '<p class="progress-text">' + done + ' of ' + N + ' stages approved</p></section>' +
+    '<section class="card card-tint" aria-labelledby="d-cur"><h2 id="d-cur" class="label-sm">Current stage</h2>' +
+      (cur === -1
+        ? '<p class="big">All stages approved</p><p>Your audit is complete. Generate your final report.</p><button type="button" class="btn" data-action="generate-report">Generate Final Report</button>'
+        : '<p class="big">Stage ' + (cur + 1) + ': ' + esc(AUDIT_CONFIG.stages[cur].title) + '</p><div style="margin-bottom:.8rem">' + stageBadges(cur) + '</div><a class="btn" href="#stage-' + (cur + 1) + '">' + (answeredCount(cur) ? 'Continue Stage ' : 'Start Stage ') + (cur + 1) + '</a>') +
+    '</section>' +
+  '</div>' +
+  '<div class="grid grid-2" style="margin-top:1rem">' +
+    '<section class="card" aria-labelledby="d-appr"><h2 id="d-appr">' + STATUS.approved.icon.replace('<svg', '<svg style="width:18px;height:18px;color:var(--ok);vertical-align:-3px"') + ' Approved stages</h2>' +
+      (approvedList.length ? '<ul class="mini-list">' + approvedList.join('') + '</ul>' : '<p class="empty">No stages approved yet.</p>') + '</section>' +
+    '<section class="card" aria-labelledby="d-need"><h2 id="d-need">' + STATUS.needs.icon.replace('<svg', '<svg style="width:18px;height:18px;color:var(--warn);vertical-align:-3px"') + ' Stages needing improvement</h2>' +
+      (needsList.length ? '<ul class="mini-list">' + needsList.join('') + '</ul>' : '<p class="empty">None right now.</p>') + '</section>' +
+  '</div>' +
+  '<section style="margin-top:1.75rem" aria-labelledby="d-stages"><h2 id="d-stages">The five audit stages</h2>' +
+    '<p class="hint">Each stage unlocks only after you approve the one before it.</p>' +
+    '<ol class="stage-list">' + stagesHtml + '</ol></section>' +
+  '<section class="card" style="margin-top:1.5rem" aria-labelledby="d-report"><h2 id="d-report">Final audit report</h2>' +
+    '<p>Current overall result: ' + (overallReady() ? '<span class="result-pill st-approved">' + STATUS.approved.icon.replace('<svg', '<svg style="width:16px;height:16px"') + ' READY FOR RELEASE</span>' : '<span class="result-pill st-needs">' + STATUS.needs.icon.replace('<svg', '<svg style="width:16px;height:16px"') + ' NEEDS IMPROVEMENT</span>') + '</p>' +
+    '<p class="hint">You can generate a report at any time. It will show READY FOR RELEASE only when you have approved all five stages.</p>' +
+    '<div class="btn-row"><button type="button" class="btn" data-action="generate-report">Generate Report</button>' +
+    '<button type="button" class="btn btn-danger btn-sm" data-action="reset">Reset Audit</button></div></section>';
+}
+
+/* =====================================================================
+   VIEW: STAGE
+   ===================================================================== */
+function renderStepper(active) {
+  return '<nav aria-label="Audit stages"><ol class="stepper">' + AUDIT_CONFIG.stages.map((s, i) => {
+    const unlocked = isUnlocked(i);
+    const st = unlocked ? stageStatus(i) : 'locked';
+    const inner = '<span class="step-n">Stage ' + (i + 1) + '<span class="step-t">: ' + esc(s.title) + '</span></span><span class="step-s">' + STATUS[st].icon + '<span>' + STATUS[st].label + '</span></span>';
+    if (!unlocked) return '<li><span class="step is-locked">' + inner + '</span></li>';
+    return '<li><a href="#stage-' + (i + 1) + '"' + (i === active ? ' aria-current="step"' : '') + '>' + inner + '</a></li>';
+  }).join('') + '</ol></nav>';
+}
+function renderStage(i) {
+  const cfg = AUDIT_CONFIG.stages[i];
+  const s = state.stages[i];
+  if (!isUnlocked(i)) {
+    const b = blockingStage(i);
+    return renderStepper(i) +
+      '<p class="eyebrow">Stage ' + (i + 1) + ' of ' + N + '</p><h1 tabindex="-1">Stage ' + (i + 1) + ': ' + esc(cfg.title) + ' ' + badge('locked') + '</h1>' +
+      '<div class="notice notice-warn"><p><strong>This stage is locked.</strong> You must approve Stage ' + (b + 1) + ' (' + esc(AUDIT_CONFIG.stages[b].title) + ') before you can work on this stage.</p>' +
+      (s.approved ? '<p>You approved this stage earlier. Your answers are saved and your approval will return once the earlier stage is approved again.</p>' : '') + '</div>' +
+      '<div class="btn-row" style="margin-top:1rem"><a class="btn" href="#stage-' + (b + 1) + '">Go to Stage ' + (b + 1) + '</a><a class="btn btn-secondary" href="#dashboard">Back to Dashboard</a></div>';
+  }
+  const questions = cfg.questions.map((q, qi) => {
+    const id = i + '-' + qi;
+    const opts = ANSWER_OPTIONS.map(o => '<label class="option"><input type="radio" name="ans-' + id + '" value="' + o.value + '"' + (s.answers[qi] === o.value ? ' checked' : '') + ' data-stage="' + i + '" data-q="' + qi + '"><span><strong>' + o.label + '</strong><small>' + esc(o.desc) + '</small></span></label>').join('');
+    return '<article class="q-card" id="q-' + id + '" aria-labelledby="qt-' + id + '">' +
+      '<h2 id="qt-' + id + '" tabindex="-1"><span class="q-num">Question ' + qLabel(i, qi) + '</span>' + esc(q.text) + '</h2>' +
+      '<p class="q-explain">' + esc(q.explanation) + '</p>' +
+      '<p class="q-example"><strong>Example:</strong> ' + esc(q.example) + '</p>' +
+      '<fieldset><legend>Your answer<span class="sr-only"> to question ' + qLabel(i, qi) + ': ' + esc(q.text) + '</span></legend><div class="options">' + opts + '</div></fieldset>' +
+      '<div class="issue" id="issue-' + id + '" aria-live="polite"></div>' +
+      '<div class="field comment-field"><label for="cm-' + id + '">Comments or evidence</label>' +
+      '<p class="hint" id="cmh-' + id + '">' + esc(q.evidence) + '</p>' +
+      '<textarea id="cm-' + id + '" data-stage="' + i + '" data-q="' + qi + '" maxlength="2000" rows="3" aria-describedby="cmh-' + id + ' cmw-' + id + '">' + esc(s.comments[qi]) + '</textarea>' +
+      '<div id="cmw-' + id + '" aria-live="polite"></div></div>' +
+      '<div class="q-foot"><button type="button" class="btn btn-secondary btn-sm" data-action="ask-ai" data-stage="' + i + '" data-q="' + qi + '">' +
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true" focusable="false"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg>Ask AI for Help<span class="sr-only"> with question ' + qLabel(i, qi) + '</span></button>' +
+      '<span class="save-state" id="ss-' + id + '"></span></div>' +
+      '</article>';
+  }).join('');
+  const isLast = i === N - 1;
+  return '' +
+  renderStepper(i) +
+  '<div class="stage-layout">' +
+    '<div>' +
+      '<div class="stage-head"><p class="eyebrow">Stage ' + (i + 1) + ' of ' + N + '</p>' +
+      '<h1 tabindex="-1" id="stage-title">' + esc(cfg.title) + '</h1>' +
+      '<p class="goal"><strong>Goal:</strong> ' + esc(cfg.goal) + '</p>' +
+      '<div class="status-line" id="stage-status"></div></div>' +
+      questions +
+      '<section class="actions-card" aria-labelledby="act-title">' +
+        '<h2 id="act-title">Review and decide</h2>' +
+        '<p class="hint">The AI can suggest corrections, but only you can approve this stage.</p>' +
+        '<div class="review-output" id="review-output" tabindex="-1"></div>' +
+        '<div class="btn-row">' +
+          '<button type="button" class="btn btn-secondary" data-action="review" data-stage="' + i + '">Review My Answers</button>' +
+          '<button type="button" class="btn btn-warn" data-action="stop" data-stage="' + i + '">Stop and Improve</button>' +
+          '<button type="button" class="btn btn-approve" id="approve-btn" data-action="approve" data-stage="' + i + '" aria-describedby="approve-help">Approve Stage</button>' +
+          '<button type="button" class="btn" id="next-btn" data-action="next" data-stage="' + i + '" aria-describedby="approve-help">' + (isLast ? 'Go to Final Report' : 'Next Stage') + '</button>' +
+        '</div>' +
+        '<p class="approve-help" id="approve-help"></p>' +
+      '</section>' +
+    '</div>' +
+    renderAssistant(i) +
+  '</div>';
+}
+function afterStageRender(i) {
+  if (!isUnlocked(i)) return;
+  updateStageUI(i);
+  initAssistant(i);
+}
+function updateStageUI(i) {
+  const s = state.stages[i];
+  const cfg = AUDIT_CONFIG.stages[i];
+  const statusEl = $('#stage-status');
+  if (statusEl) statusEl.innerHTML = '<span class="sr-only">Stage status: </span>' + badge(stageStatus(i)) + '<span class="hint" style="margin:0">' + answeredCount(i) + ' of ' + cfg.questions.length + ' questions answered' + (s.approved && s.approvedAt ? ' · Approved by you on ' + esc(fmtDate(s.approvedAt, true)) : '') + '</span>';
+  cfg.questions.forEach((q, qi) => {
+    const el = $('#issue-' + i + '-' + qi);
+    if (!el) return;
+    const a = s.answers[qi];
+    const html = (a === 'no' || a === 'ni')
+      ? '<div class="notice notice-warn"><p><strong>' + (a === 'no' ? 'Not satisfied' : 'Partially satisfied') + ':</strong> ' + esc(q.issue) + '</p><p><strong>Demo AI suggestion:</strong> ' + esc(q.fix) + '</p></div>'
+      : '';
+    if (el.innerHTML !== html) el.innerHTML = html;
+  });
+  const allAnswered = s.answers.every(Boolean);
+  const allYes = s.answers.every(a => a === 'yes');
+  const approve = $('#approve-btn'), next = $('#next-btn'), help = $('#approve-help');
+  if (!approve) return;
+  let helpText;
+  if (s.approved) {
+    approve.setAttribute('aria-disabled', 'true');
+    approve.textContent = 'Stage Approved ✓';
+    helpText = 'You approved this stage. If you change any answer away from "Yes", the approval is removed and later stages lock again.';
+  } else if (!allAnswered) {
+    approve.setAttribute('aria-disabled', 'true'); approve.textContent = 'Approve Stage';
+    helpText = 'Approve Stage becomes available after you answer all three questions with "Yes". ' + (cfg.questions.length - answeredCount(i)) + ' question(s) still unanswered.';
+  } else if (!allYes) {
+    approve.setAttribute('aria-disabled', 'true'); approve.textContent = 'Approve Stage';
+    helpText = 'Approve Stage is not available: one or more answers are "No" or "Needs Improvement". Improve your MVP, then update your answers.';
+  } else {
+    approve.removeAttribute('aria-disabled'); approve.textContent = 'Approve Stage';
+    helpText = 'All three answers are "Yes". Check your evidence, then click Approve Stage to confirm your decision.';
+  }
+  if (s.approved) next.removeAttribute('aria-disabled'); else next.setAttribute('aria-disabled', 'true');
+  help.textContent = helpText;
+  // refresh stepper statuses without losing focus
+  const stepNav = $('#main > nav');
+  if (stepNav) { const tmp = document.createElement('div'); tmp.innerHTML = renderStepper(i); stepNav.replaceWith(tmp.firstChild); }
+}
+
+function reviewMessages(i) {
+  const cfg = AUDIT_CONFIG.stages[i], s = state.stages[i];
+  const unanswered = [], issues = [], noEvidence = [];
+  cfg.questions.forEach((q, qi) => {
+    const a = s.answers[qi];
+    if (!a) unanswered.push(qi);
+    else if (a !== 'yes') issues.push(qi);
+    if (!s.comments[qi].trim()) noEvidence.push(qi);
+  });
+  return { unanswered, issues, noEvidence };
+}
+function linkQ(i, qi) { return '<a href="#q-' + i + '-' + qi + '" data-action="goto-q" data-stage="' + i + '" data-q="' + qi + '">Question ' + qLabel(i, qi) + '</a>'; }
+function showReview(i, intro, kind) {
+  const cfg = AUDIT_CONFIG.stages[i], s = state.stages[i];
+  const { unanswered, issues, noEvidence } = reviewMessages(i);
+  let html = '';
+  if (intro) html += '<p><strong>' + esc(intro) + '</strong></p>';
+  if (unanswered.length) html += '<p>Unanswered questions:</p><ul>' + unanswered.map(qi => '<li>' + linkQ(i, qi) + ': ' + esc(cfg.questions[qi].text) + '</li>').join('') + '</ul>';
+  if (issues.length) html += '<p>Issues found:</p><ul>' + issues.map(qi => '<li>' + linkQ(i, qi) + ' (' + ANSWER_LABEL[s.answers[qi]] + '): ' + esc(cfg.questions[qi].issue) + '<br><strong>Suggested improvement:</strong> ' + esc(cfg.questions[qi].fix) + '</li>').join('') + '</ul>';
+  if (!unanswered.length && !issues.length) {
+    html += s.approved
+      ? '<p>All three answers are "Yes" and you approved this stage.</p>'
+      : '<p>All three answers are "Yes". Read your evidence once more. If you agree, click <strong>Approve Stage</strong> to confirm. The AI assistant cannot approve for you.</p>';
+  }
+  if (noEvidence.length) html += '<p class="hint" style="margin:0"><strong>Tip:</strong> add comments or evidence for ' + noEvidence.map(qi => linkQ(i, qi)).join(', ') + ' so your report shows what you checked.</p>';
+  const cls = kind || ((unanswered.length || issues.length) ? 'notice-warn' : 'notice-ok');
+  const out = $('#review-output');
+  out.innerHTML = '<div class="notice ' + cls + '" role="status">' + html + '</div>';
+  out.focus();
+}
+
+function onAnswerChange(input) {
+  const i = +input.dataset.stage, qi = +input.dataset.q;
+  const s = state.stages[i];
+  const val = input.value;
+  let msg = '';
+  if (s.approved && val !== 'yes') {
+    s.approved = false; s.approvedAt = null;
+    const later = i < N - 1 ? ' Stages ' + (i + 2) + '–' + N + ' are locked until you approve this stage again.' : '';
+    msg = 'Stage ' + (i + 1) + ' is no longer approved because you changed Question ' + qLabel(i, qi) + ' to "' + ANSWER_LABEL[val] + '".' + later;
+  }
+  s.answers[qi] = val;
+  if (s.answers.every(a => a === 'yes')) s.stopped = false;
+  save();
+  updateStageUI(i);
+  if (msg) {
+    $('#review-output').innerHTML = '<div class="notice notice-warn"><p><strong>Approval removed.</strong> ' + esc(msg) + '</p></div>';
+    announce(msg);
+  }
+}
+function onCommentInput(ta) {
+  const i = +ta.dataset.stage, qi = +ta.dataset.q;
+  const warn = $('#cmw-' + i + '-' + qi), ss = $('#ss-' + i + '-' + qi);
+  if (SECRET_PATTERN.test(ta.value)) {
+    ta.setAttribute('aria-invalid', 'true');
+    warn.innerHTML = '<p class="error-text"><span aria-hidden="true">⚠</span> This looks like it contains a password, key, or token. It was not saved. Describe how the secret is protected instead of pasting it.</p>';
+    ss.textContent = 'Not saved';
+    return;
+  }
+  if (ta.getAttribute('aria-invalid')) { ta.removeAttribute('aria-invalid'); warn.innerHTML = ''; }
+  state.stages[i].comments[qi] = ta.value;
+  save();
+  ss.textContent = storageOK ? 'Saved' : 'Not saved (storage blocked)';
+  const shown = $('#stage-status .badge span');
+  if (!shown || STATUS[stageStatus(i)].label !== shown.textContent) updateStageUI(i);
+}
+
+async function approveStage(i) {
+  const s = state.stages[i];
+  if (s.approved) { announce('This stage is already approved.'); return; }
+  const { unanswered, issues } = reviewMessages(i);
+  if (unanswered.length) { showReview(i, 'You cannot approve this stage yet. Answer all three questions first.'); return; }
+  if (issues.length) { showReview(i, 'You cannot approve this stage while any answer is "No" or "Needs Improvement".'); return; }
+  const cfg = AUDIT_CONFIG.stages[i];
+  const ok = await confirmDialog('Approve Stage ' + (i + 1) + ': ' + cfg.title + '?',
+    'By approving, you confirm that you personally checked all three requirements in this stage and recorded your evidence. The AI assistant did not approve this stage — you do.',
+    'Yes, I approve this stage');
+  if (!ok) return;
+  s.approved = true; s.approvedAt = new Date().toISOString(); s.stopped = false;
+  save();
+  updateStageUI(i);
+  const nextMsg = i < N - 1 ? 'Stage ' + (i + 2) + ' (' + AUDIT_CONFIG.stages[i + 1].title + ') is now unlocked.' : 'All stages are approved. You can now generate your final report.';
+  $('#review-output').innerHTML = '<div class="notice notice-ok" role="status"><p><strong>Stage ' + (i + 1) + ' approved by you.</strong> ' + esc(nextMsg) + '</p></div>';
+  announce('Stage ' + (i + 1) + ' approved. ' + nextMsg);
+  $('#next-btn').focus();
+}
+function stopAndImprove(i) {
+  const s = state.stages[i], cfg = AUDIT_CONFIG.stages[i];
+  s.stopped = true;
+  if (s.approved) { s.approved = false; s.approvedAt = null; }
+  save();
+  updateStageUI(i);
+  const { unanswered, issues } = reviewMessages(i);
+  let html = '<p><strong>Progress saved. Stage ' + (i + 1) + ' is marked "Needs Improvement".</strong></p>';
+  if (issues.length) html += '<p>Your improvement checklist:</p><ul>' + issues.map(qi => '<li>' + linkQ(i, qi) + ': ' + esc(cfg.questions[qi].fix) + '</li>').join('') + '</ul>';
+  if (unanswered.length) html += '<p>Still to check: ' + unanswered.map(qi => linkQ(i, qi)).join(', ') + '.</p>';
+  html += '<p>When you have improved your MVP, come back, update your answers and evidence, and approve the stage. All your answers stay saved.</p>' +
+    '<div class="btn-row"><a class="btn btn-secondary btn-sm" href="#dashboard">Back to Dashboard</a></div>';
+  const out = $('#review-output');
+  out.innerHTML = '<div class="notice notice-warn" role="status">' + html + '</div>';
+  out.focus();
+}
+function nextStage(i) {
+  if (!state.stages[i].approved) {
+    showReview(i, 'Approve this stage before moving to the next one.');
+    return;
+  }
+  if (i === N - 1) { pendingGenerate = true; go('report'); }
+  else go('stage-' + (i + 2));
+}
+
+/* =====================================================================
+   DEMO AI ASSISTANT  (prepared responses only — no code is inspected)
+   ===================================================================== */
+const aiLogs = {};       // in-memory conversation per stage
+let aiTopic = { stage: 0, q: 0 };
+
+function renderAssistant(i) {
+  const cfg = AUDIT_CONFIG.stages[i];
+  return '<aside class="assistant" id="assistant" aria-labelledby="ai-title">' +
+    '<div class="ai-head"><h2 id="ai-title" tabindex="-1"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" aria-hidden="true" focusable="false"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4M9 12h.01M15 12h.01M9.5 16h5"/></svg>Demo AI Assistant</h2>' +
+      '<span class="ai-tag">Prepared responses</span>' +
+      '<p class="ai-disclaimer">I give prepared guidance. I have not inspected your code, run your tests, or verified your security. You check, you decide, you approve.</p></div>' +
+    '<div class="ai-topic"><label for="ai-topic-select">Question I am helping with</label>' +
+      '<select id="ai-topic-select">' + cfg.questions.map((q, qi) => '<option value="' + qi + '">Question ' + qLabel(i, qi) + ': ' + esc(q.text.length > 52 ? q.text.slice(0, 50) + '…' : q.text) + '</option>').join('') + '</select>' +
+      '<a href="#q-' + i + '-0" class="ai-back" id="ai-back" data-action="goto-q" data-stage="' + i + '" data-q="0">Back to Question ' + qLabel(i, 0) + '</a></div>' +
+    '<div class="ai-log" id="ai-log" role="log" aria-live="polite" aria-relevant="additions" aria-label="Conversation with the Demo AI Assistant" tabindex="0"></div>' +
+    '<div class="ai-quick" role="group" aria-label="Quick replies">' +
+      [['notsure', "I'm not sure"], ['yes', 'Yes, it works'], ['no', "No, it doesn't"], ['why', 'Why does this matter?'], ['example', 'Show an example'], ['fix', 'How do I fix it?'], ['evidence', 'What evidence should I record?']]
+        .map(([k, t]) => '<button type="button" class="chip" data-action="ai-quick" data-kind="' + k + '">' + t + '</button>').join('') +
+    '</div>' +
+    '<form class="ai-form" id="ai-form"><label for="ai-input" class="ai-label">Your message to the assistant</label>' +
+      '<div class="ai-row"><input type="text" id="ai-input" maxlength="300" autocomplete="off" placeholder="e.g. I\'m not sure">' +
+      '<button type="submit" class="btn btn-sm">Send</button></div></form>' +
+  '</aside>';
+}
+function initAssistant(i) {
+  aiTopic = { stage: i, q: aiTopic.stage === i ? aiTopic.q : 0 };
+  $('#ai-topic-select').value = String(aiTopic.q);
+  updateBackLink();
+  const log = $('#ai-log');
+  if (!aiLogs[i]) {
+    aiLogs[i] = [];
+    pushMsg(i, 'ai', [
+      'Hi ' + esc(firstName()) + '! I can help you with Stage ' + (i + 1) + ': ' + esc(AUDIT_CONFIG.stages[i].title) + '.',
+      'Click <strong>Ask AI for Help</strong> under any question. I will explain it, show an example, and suggest what to check.',
+      'Remember: I only give advice. You test your MVP and you approve each stage.'
+    ], true);
+  }
+  log.innerHTML = aiLogs[i].map(msgHtml).join('');
+  log.scrollTop = log.scrollHeight;
+}
+function msgHtml(m) {
+  const who = m.role === 'ai' ? 'AI Assistant' : esc(firstName() === 'there' ? 'You' : firstName());
+  return '<div class="msg msg-' + m.role + '"><span class="msg-who">' + who + '</span>' + m.html + '</div>';
+}
+function pushMsg(i, role, parts, silent) {
+  const html = parts.map(p => p.startsWith('<ul') ? p : '<p>' + p + '</p>').join('');
+  const m = { role, html };
+  aiLogs[i].push(m);
+  if (silent) return;
+  const log = $('#ai-log');
+  if (!log) return;
+  log.insertAdjacentHTML('beforeend', msgHtml(m));
+  log.scrollTop = log.scrollHeight;
+}
+function updateBackLink() {
+  const a = $('#ai-back');
+  if (!a) return;
+  a.href = '#q-' + aiTopic.stage + '-' + aiTopic.q;
+  a.dataset.q = aiTopic.q;
+  a.textContent = 'Back to Question ' + qLabel(aiTopic.stage, aiTopic.q);
+}
+function currentQ() { return AUDIT_CONFIG.stages[aiTopic.stage].questions[aiTopic.q]; }
+function aiIntro() {
+  const i = aiTopic.stage, q = currentQ();
+  pushMsg(i, 'ai', [
+    '<strong>' + esc(firstName()) + ', let\'s look at Question ' + qLabel(i, aiTopic.q) + ':</strong> ' + esc(q.text),
+    '<strong>What it means:</strong> ' + esc(q.explanation),
+    '<strong>Try this:</strong> ' + esc(q.tryThis),
+    'What happened when you checked? Pick a quick reply or type your answer.'
+  ]);
+}
+function aiRespond(kind) {
+  const i = aiTopic.stage, q = currentQ();
+  const list = '<ul>' + q.problems.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>';
+  const R = {
+    notsure: ["That's okay — checking is the whole point of an audit.", '<strong>Try this:</strong> ' + esc(q.tryThis), 'Then tell me: did it work, or did you find a problem?'],
+    yes: ['Great — that sounds like this requirement is satisfied.', '<strong>Record your evidence:</strong> ' + esc(q.evidence), 'If you are confident, select <strong>Yes</strong>. I cannot select answers or approve stages for you — that is your decision.'],
+    no: ['Thanks for checking honestly. Your MVP needs improvement here.', '<strong>Suggested fix:</strong> ' + esc(q.fix), 'Select <strong>No</strong> or <strong>Needs Improvement</strong> for now. Use <strong>Stop and Improve</strong> if you need time, then fix it, test again, and update your answer.'],
+    why: ['<strong>Why it matters:</strong> ' + esc(q.why)],
+    example: ['<strong>Example:</strong> ' + esc(q.example)],
+    fix: ['<strong>Common problems to look for:</strong>', list, '<strong>How to improve:</strong> ' + esc(q.fix)],
+    evidence: ['<strong>What to check and record:</strong> ' + esc(q.evidence), 'Good evidence is specific: what you tested, when, and what happened. Never paste real passwords or API keys.'],
+    unknown: ["I'm a Demo AI Assistant with prepared answers, so I may not understand every message.", 'Try a quick reply, or tell me if it <strong>works</strong>, <strong>doesn\'t work</strong>, or if you\'re <strong>not sure</strong>. You can also ask <strong>why</strong>, for an <strong>example</strong>, how to <strong>fix</strong> it, or what <strong>evidence</strong> to record.']
+  };
+  pushMsg(i, 'ai', R[kind] || R.unknown);
+}
+function classify(text) {
+  const t = text.toLowerCase();
+  if (/(not sure|unsure|don'?t know|dont know|idk|no idea|maybe|not certain|how do i check|how can i check)/.test(t)) return 'notsure';
+  if (/(evidence|prove|record|document|write down)/.test(t)) return 'evidence';
+  if (/(fix|improve|correct|solve|repair|what should i do)/.test(t)) return 'fix';
+  if (/\bwhy\b|matter|important/.test(t)) return 'why';
+  if (/example|show me|sample/.test(t)) return 'example';
+  if (/\bno\b|\bnope\b|doesn'?t|does not|didn'?t|did not|fails?|failed|broken|crash|error|accepts?|nothing happen|not work|isn'?t|is not|missing|none/.test(t)) return 'no';
+  if (/\byes\b|\byep\b|\byeah\b|works?|worked|it does|shows?|passed|correct|done|has|have/.test(t)) return 'yes';
+  return 'unknown';
+}
+const QUICK_TEXT = { notsure: "I'm not sure.", yes: 'Yes, it works.', no: "No, it doesn't.", why: 'Why does this matter?', example: 'Show me an example.', fix: 'How do I fix it?', evidence: 'What evidence should I record?' };
+
+function askAI(i, qi) {
+  aiTopic = { stage: i, q: qi };
+  const sel = $('#ai-topic-select'); if (sel) sel.value = String(qi);
+  updateBackLink();
+  aiIntro();
+  const panel = $('#assistant');
+  if (panel) {
+    panel.scrollIntoView({ block: 'start' });
+    $('#ai-title').focus({ preventScroll: true });
+  }
+}
+
+/* =====================================================================
+   VIEW: REPORT
+   ===================================================================== */
+function renderReportView() {
+  return '' +
+  '<p class="eyebrow">Final Audit Report</p>' +
+  '<h1 tabindex="-1">Final Audit Report</h1>' +
+  '<p class="lead">Your report is built from your saved answers, evidence, and approvals. Generate it again any time you make changes.</p>' +
+  '<div class="report-toolbar no-print" role="group" aria-label="Report actions">' +
+    '<button type="button" class="btn" data-action="generate-report">Generate Report</button>' +
+    '<button type="button" class="btn btn-secondary" data-action="print-report">Print Report</button>' +
+    '<button type="button" class="btn btn-secondary" data-action="download-report">Download Report</button>' +
+    '<button type="button" class="btn btn-ghost" data-action="copy-report">Copy as Text</button>' +
+  '</div>' +
+  '<p class="hint no-print">Download saves a print-friendly HTML file. Open it in your browser and choose Print → Save as PDF to get a PDF.</p>' +
+  '<div id="report-note" class="no-print" role="status" aria-live="polite"></div>' +
+  '<div id="report-container">' +
+    (state.reportGeneratedAt ? '' : '<p class="notice">Click <strong>Generate Report</strong> to create your report from your latest answers.</p>') +
+  '</div>';
+}
+function generateReport() {
+  state.reportGeneratedAt = new Date().toISOString();
+  save();
+  const c = $('#report-container');
+  if (!c) return;
+  c.innerHTML = buildReportHTML();
+  announce('Report generated. Overall result: ' + (overallReady() ? 'READY FOR RELEASE.' : 'NEEDS IMPROVEMENT.'));
+  setNote('');
+}
+function buildReportHTML() {
+  const r = state.registration;
+  const ready = overallReady();
+  const rows = (k, v) => '<tr><th scope="row">' + k + '</th><td class="r-pre">' + v + '</td></tr>';
+  let html = '<article class="report" id="report-doc" aria-labelledby="r-title">' +
+    '<h1 id="r-title">MVP Audit Report</h1>' +
+    '<p class="r-sub">LaunchSentry · MVP Audit &amp; Assurance Center · Educational student-conducted audit</p>' +
+    '<table class="kv"><caption class="sr-only">MVP and audit details</caption><tbody>' +
+      rows('Student name', esc(r.studentName)) +
+      rows('MVP name', esc(r.mvpName)) +
+      rows('Description of the problem it solves', esc(r.problem)) +
+      rows('Main features', esc(r.features)) +
+      rows('Programming language or technology', esc(r.tech)) +
+      rows('Website or repository link', r.link ? esc(r.link) : 'Not provided') +
+      rows('Audit started', esc(fmtDate(state.startedAt))) +
+      rows('Audit date (report generated)', esc(fmtDate(state.reportGeneratedAt, true))) +
+    '</tbody></table>' +
+    '<div class="r-result ' + (ready ? 'r-ready' : 'r-needs') + '"><strong>Overall audit result: ' + (ready ? '✓ READY FOR RELEASE' : '⚠ NEEDS IMPROVEMENT') + '</strong><br>' +
+      (ready ? 'All five stages are approved.' : 'One or more stages contain unresolved issues.') + ' Approved stages: <strong>' + approvedCount() + ' of ' + N + '</strong>.</div>' +
+    '<h2>Results for the five stages</h2>' +
+    '<table><caption class="sr-only">Student approval status for each stage</caption><thead><tr><th scope="col">Stage</th><th scope="col">Student approval status</th><th scope="col">Approved on</th></tr></thead><tbody>' +
+    AUDIT_CONFIG.stages.map((s, i) => {
+      const ok = effectivelyApproved(i);
+      let st = ok ? '✓ Approved by student' : (!isUnlocked(i) ? 'Locked — not approved' : '✗ Not approved (' + STATUS[stageStatus(i)].label + ')');
+      return '<tr><td>' + (i + 1) + '. ' + esc(s.title) + '</td><td>' + st + '</td><td>' + (ok ? esc(fmtDate(state.stages[i].approvedAt)) : '—') + '</td></tr>';
+    }).join('') + '</tbody></table>' +
+    '<p><strong>Number of approved stages:</strong> ' + approvedCount() + ' of ' + N + '</p>' +
+    buildSummarySections() +
+    '<h2>Detailed results: all 15 questions</h2>';
+  AUDIT_CONFIG.stages.forEach((s, i) => {
+    const st = state.stages[i];
+    const problems = [], fixes = [];
+    s.questions.forEach((q, qi) => {
+      const a = st.answers[qi];
+      if (!a) { problems.push('Question ' + qLabel(i, qi) + ' was not answered.'); fixes.push('Question ' + qLabel(i, qi) + ': ' + q.tryThis); }
+      else if (a !== 'yes') { problems.push('Question ' + qLabel(i, qi) + ' (' + ANSWER_LABEL[a] + '): ' + q.issue); fixes.push('Question ' + qLabel(i, qi) + ': ' + q.fix); }
+    });
+    html += '<section class="r-stage" aria-labelledby="rs-' + i + '"><h3 id="rs-' + i + '">Stage ' + (i + 1) + ': ' + esc(s.title) + '</h3>' +
+      '<p><strong>Goal:</strong> ' + esc(s.goal) + '<br><strong>Student approval:</strong> ' + (effectivelyApproved(i) ? 'Approved on ' + esc(fmtDate(st.approvedAt)) : 'Not approved') + '</p>' +
+      '<table><caption class="sr-only">Stage ' + (i + 1) + ' questions and answers</caption><thead><tr><th scope="col" style="width:40%">Question</th><th scope="col" style="width:18%">Answer</th><th scope="col">Comments and evidence</th></tr></thead><tbody>' +
+      s.questions.map((q, qi) => {
+        const a = st.answers[qi];
+        const cls = a ? 'ans-' + a : 'ans-none';
+        return '<tr><td>' + qLabel(i, qi) + ' ' + esc(q.text) + '</td><td class="' + cls + '">' + (a ? ANSWER_LABEL[a] : 'Not answered') + '</td><td class="r-pre">' + (st.comments[qi].trim() ? esc(st.comments[qi].trim()) : '<em>No evidence recorded</em>') + '</td></tr>';
+      }).join('') + '</tbody></table>' +
+      '<p><strong>Identified problems:</strong></p>' + (problems.length ? '<ul>' + problems.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>' : '<p>None identified.</p>') +
+      '<p><strong>Suggested improvements:</strong></p>' + (fixes.length ? '<ul>' + fixes.map(p => '<li>' + esc(p) + '</li>').join('') + '</ul>' : '<p>None — all requirements marked as satisfied by the student.</p>') +
+      '</section>';
+  });
+  html += '<div class="r-disclaimer"><p><strong>Human approval statement:</strong> All answers and stage approvals in this report were made by the student. The Demo AI Assistant provided prepared educational guidance only; it did not inspect code, execute tests, or verify security.</p>' +
+    '<p><strong>Note:</strong> This is a basic educational audit. Passing the checklist does not constitute professional cybersecurity certification.</p>' +
+    '<p><strong>Disclaimer:</strong> ' + esc(DISCLAIMER) + '</p></div></article>';
+  return html;
+}
+function collectIssues() {
+  const out = [];
+  AUDIT_CONFIG.stages.forEach((s, i) => {
+    s.questions.forEach((q, qi) => {
+      const a = state.stages[i].answers[qi];
+      if (!a) out.push({ i, qi, problem: 'Question ' + qLabel(i, qi) + ' (' + s.title + ') was not answered.', fix: q.tryThis });
+      else if (a !== 'yes') out.push({ i, qi, problem: 'Question ' + qLabel(i, qi) + ' (' + ANSWER_LABEL[a] + '): ' + q.issue, fix: q.fix });
+    });
+  });
+  return out;
+}
+function finalRecommendation() {
+  if (overallReady()) return 'All five stages were approved by the student. This MVP has completed the basic software development checks and is ready for release as an MVP. Keep testing as new features are added and re-run the audit before major releases.';
+  const issues = collectIssues();
+  const pending = AUDIT_CONFIG.stages.map((s, i) => effectivelyApproved(i) ? null : 'Stage ' + (i + 1) + ' (' + s.title + ')').filter(Boolean);
+  return 'This MVP still needs improvement before release. ' + (issues.length ? 'Resolve the ' + issues.length + ' issue' + (issues.length === 1 ? '' : 's') + ' listed in this report, re-test the MVP, ' : 'Review your evidence, ') + 'and approve the remaining stage' + (pending.length === 1 ? '' : 's') + ': ' + pending.join(', ') + '. Then generate this report again.';
+}
+function buildSummarySections() {
+  const issues = collectIssues();
+  return '<h2>Problems identified</h2>' +
+    (issues.length ? '<ul>' + issues.map(x => '<li>' + esc(x.problem) + '</li>').join('') + '</ul>' : '<p>No problems identified. All 15 requirements were marked as satisfied.</p>') +
+    '<h2>Suggested improvements</h2>' +
+    (issues.length ? '<ul>' + issues.map(x => '<li><strong>Question ' + qLabel(x.i, x.qi) + ':</strong> ' + esc(x.fix) + '</li>').join('') + '</ul>' : '<p>No required improvements. Keep your tests and documentation up to date as the MVP grows.</p>') +
+    '<h2>Final recommendation</h2>' +
+    '<p class="r-pre"><strong>' + (overallReady() ? 'READY FOR RELEASE' : 'NEEDS IMPROVEMENT') + ':</strong> ' + esc(finalRecommendation()) + '</p>';
+}
+function buildReportText() {
+  const r = state.registration, L = [];
+  L.push('LAUNCHSENTRY — MVP AUDIT REPORT', '===============================', '');
+  L.push('Student name: ' + r.studentName, 'MVP name: ' + r.mvpName, 'Problem: ' + r.problem, 'Main features: ' + r.features, 'Technologies: ' + r.tech, 'Link: ' + (r.link || 'Not provided'));
+  L.push('Audit started: ' + fmtDate(state.startedAt), 'Audit date: ' + fmtDate(state.reportGeneratedAt, true), '');
+  L.push('OVERALL RESULT: ' + (overallReady() ? 'READY FOR RELEASE' : 'NEEDS IMPROVEMENT') + ' (' + approvedCount() + ' of ' + N + ' stages approved)', '', 'FINAL RECOMMENDATION: ' + finalRecommendation(), '');
+  AUDIT_CONFIG.stages.forEach((s, i) => {
+    const st = state.stages[i];
+    L.push('STAGE ' + (i + 1) + ': ' + s.title.toUpperCase(), 'Goal: ' + s.goal, 'Student approval: ' + (effectivelyApproved(i) ? 'Approved on ' + fmtDate(st.approvedAt) : 'Not approved'));
+    s.questions.forEach((q, qi) => {
+      const a = st.answers[qi];
+      L.push('  ' + qLabel(i, qi) + ' ' + q.text, '      Answer: ' + (a ? ANSWER_LABEL[a] : 'Not answered'), '      Evidence: ' + (st.comments[qi].trim() || 'None recorded'));
+      if (a && a !== 'yes') L.push('      Problem: ' + q.issue, '      Suggested improvement: ' + q.fix);
+      if (!a) L.push('      Problem: Not answered.', '      Suggested improvement: ' + q.tryThis);
+    });
+    L.push('');
+  });
+  L.push('All answers and approvals were made by the student. The Demo AI Assistant provided prepared guidance only and did not inspect code, execute tests, or verify security.', '', 'DISCLAIMER: ' + DISCLAIMER);
+  return L.join('\n');
+}
+function ensureReport() {
+  if (!$('#report-doc')) generateReport();
+}
+function setNote(html, cls) {
+  const n = $('#report-note');
+  if (n) n.innerHTML = html ? '<p class="notice ' + (cls || '') + '">' + html + '</p>' : '';
+}
+function printReport() {
+  ensureReport();
+  try { window.print(); } catch (e) { /* ignored */ }
+  setNote('If the print window did not open, your viewer may block printing. Use <strong>Download Report</strong> and print the downloaded file, or open this app file directly in your browser.');
+}
+async function downloadReport() {
+  ensureReport();
+  const doc = $('#report-doc');
+  const css = $('#report-css').textContent;
+  const r = state.registration;
+  const title = 'MVP Audit Report – ' + r.mvpName;
+  const html = '<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>' + esc(title) + '</title>' +
+    '<style>body{margin:0;padding:2rem;background:#fff}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}' + css + '</style></head><body>' + doc.outerHTML + '</body></html>';
+  const safe = (r.mvpName || 'mvp').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() || 'mvp';
+  const filename = 'mvp-audit-report-' + safe + '.html';
+  // Hosted viewer: use its download capability when available.
+  if (window.claude && typeof window.claude.use === 'function') {
+    try {
+      const dl = await window.claude.use('downloads');
+      if (dl) {
+        await dl.save({ filename: filename, data: html });
+        setNote('Report saved as <strong>' + esc(filename) + '</strong>. Open it and choose Print → Save as PDF for a PDF.', 'notice-ok');
+        return;
+      }
+    } catch (e) {
+      setNote('The download was cancelled or blocked. Use <strong>Copy as Text</strong> instead.', 'notice-warn');
+      return;
+    }
+  }
+  try {
+    const blob = new Blob([html], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = 'mvp-audit-report-' + safe + '.html';
+    document.body.appendChild(a); a.click(); a.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 4000);
+    setNote('Download started: <strong>mvp-audit-report-' + esc(safe) + '.html</strong>. Open it and choose Print → Save as PDF for a PDF. If nothing downloaded, your viewer blocks downloads — use <strong>Copy as Text</strong> instead, or open this app file directly in your browser.');
+  } catch (e) {
+    setNote('Your browser blocked the download. Use <strong>Copy as Text</strong> or <strong>Print Report</strong> instead.', 'notice-warn');
+  }
+}
+async function copyReport() {
+  ensureReport();
+  try {
+    await navigator.clipboard.writeText(buildReportText());
+    setNote('Report copied as plain text. Paste it into a document or email.', 'notice-ok');
+  } catch (e) {
+    setNote('Copying is blocked in this viewer. Select the report text on the page and copy it manually.', 'notice-warn');
+  }
+}
+
+/* =====================================================================
+   DIALOG
+   ===================================================================== */
+function confirmDialog(title, text, okLabel, danger) {
+  const dlg = $('#confirm-dialog');
+  $('#dlg-title').textContent = title;
+  $('#dlg-text').textContent = text;
+  const ok = $('#dlg-ok');
+  ok.textContent = okLabel || 'Confirm';
+  ok.className = 'btn ' + (danger ? 'btn-danger' : 'btn-approve');
+  const opener = document.activeElement;
+  if (typeof dlg.showModal !== 'function') return Promise.resolve(true);
+  return new Promise(resolve => {
+    const done = val => {
+      ok.removeEventListener('click', onOk); $('#dlg-cancel').removeEventListener('click', onCancel); dlg.removeEventListener('cancel', onEsc);
+      dlg.close(); if (opener && opener.focus) opener.focus(); resolve(val);
+    };
+    const onOk = () => done(true), onCancel = () => done(false), onEsc = e => { e.preventDefault(); done(false); };
+    ok.addEventListener('click', onOk); $('#dlg-cancel').addEventListener('click', onCancel); dlg.addEventListener('cancel', onEsc);
+    dlg.showModal();
+    $('#dlg-cancel').focus();
+  });
+}
+
+/* =====================================================================
+   EVENTS (delegated)
+   ===================================================================== */
+document.addEventListener('click', async e => {
+  const t = e.target.closest('[data-action]');
+  if (!t) return;
+  const act = t.dataset.action;
+  const i = t.dataset.stage != null ? +t.dataset.stage : null;
+  const qi = t.dataset.q != null ? +t.dataset.q : null;
+  switch (act) {
+    case 'focus-field': e.preventDefault(); { const f = document.getElementById(t.dataset.target); if (f) f.focus(); } break;
+    case 'ask-ai': askAI(i, qi); break;
+    case 'ai-quick': {
+      const kind = t.dataset.kind;
+      pushMsg(aiTopic.stage, 'user', [esc(QUICK_TEXT[kind])]);
+      aiRespond(kind);
+    } break;
+    case 'goto-q': {
+      e.preventDefault();
+      const card = document.getElementById('q-' + i + '-' + qi);
+      if (card) { card.scrollIntoView({ block: 'start' }); const h = document.getElementById('qt-' + i + '-' + qi); if (h) h.focus({ preventScroll: true }); }
+    } break;
+    case 'review': showReview(i); break;
+    case 'stop': stopAndImprove(i); break;
+    case 'approve': approveStage(i); break;
+    case 'next': nextStage(i); break;
+    case 'generate-report':
+      if (location.hash === '#report' && $('#report-container')) generateReport();
+      else { pendingGenerate = true; go('report'); }
+      break;
+    case 'print-report': printReport(); break;
+    case 'download-report': downloadReport(); break;
+    case 'copy-report': copyReport(); break;
+    case 'reset': {
+      const ok = await confirmDialog('Reset the whole audit?', 'This deletes your MVP details, all answers, evidence, and approvals from this browser. This cannot be undone.', 'Yes, delete everything', true);
+      if (!ok) return;
+      try { localStorage.removeItem(STORAGE_KEY); } catch (err) { /* ignore */ }
+      state = defaultState();
+      Object.keys(aiLogs).forEach(k => delete aiLogs[k]);
+      announce('Audit reset.');
+      go('register');
+    } break;
+  }
+});
+document.addEventListener('change', e => {
+  const t = e.target;
+  if (t.matches('input[type=radio][name^="ans-"]')) onAnswerChange(t);
+  else if (t.id === 'ai-topic-select') { aiTopic.q = +t.value; updateBackLink(); aiIntro(); }
+});
+document.addEventListener('input', e => {
+  if (e.target.matches('textarea[id^="cm-"]')) onCommentInput(e.target);
+});
+document.addEventListener('submit', e => {
+  e.preventDefault();
+  if (e.target.id === 'reg-form') submitRegistration(e.target);
+  else if (e.target.id === 'ai-form') {
+    const inp = $('#ai-input');
+    const text = inp.value.trim();
+    if (!text) return;
+    inp.value = '';
+    if (SECRET_PATTERN.test(text)) {
+      pushMsg(aiTopic.stage, 'user', ['[message hidden]']);
+      pushMsg(aiTopic.stage, 'ai', ['Your message looked like it contained a password or key, so I hid it. Please never share real secrets — just describe how they are protected.']);
+      return;
+    }
+    pushMsg(aiTopic.stage, 'user', [esc(text)]);
+    aiRespond(classify(text));
+  }
+});
+window.addEventListener('hashchange', route);
+window.addEventListener('storage', e => { if (e.key === STORAGE_KEY) { state = load(); route(); } });
+
+route();
+})();
+</script>
+</body>
+</html>
